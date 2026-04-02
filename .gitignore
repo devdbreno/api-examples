@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+.tools
+.DS_Store
+coverage
+*.log
+postgres-data
+.turbo
+.idea
+.vscode

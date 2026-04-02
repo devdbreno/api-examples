@@ -1,0 +1,47 @@
+@baseUrl = http://localhost:3004
+@token = cole_o_jwt_aqui
+
+### Health
+GET {{baseUrl}}/health
+
+### Register
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Ada Lovelace",
+  "email": "ada@example.com",
+  "password": "123456"
+}
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "ada@example.com",
+  "password": "123456"
+}
+
+### Me
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+### List users
+GET {{baseUrl}}/users
+Authorization: Bearer {{token}}
+
+### Create task
+POST {{baseUrl}}/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Implement Prisma repositories",
+  "description": "Avoid using Prisma client directly in services/controllers.",
+  "status": "IN_PROGRESS"
+}
+
+### Filter tasks
+GET {{baseUrl}}/tasks?status=IN_PROGRESS
+Authorization: Bearer {{token}}

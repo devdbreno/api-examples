@@ -1,0 +1,47 @@
+@baseUrl = http://localhost:3002
+@token = cole_o_jwt_aqui
+
+### Health
+GET {{baseUrl}}/health
+
+### Register
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Ada Lovelace",
+  "email": "ada@example.com",
+  "password": "123456"
+}
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "ada@example.com",
+  "password": "123456"
+}
+
+### Me
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+### List users
+GET {{baseUrl}}/users
+Authorization: Bearer {{token}}
+
+### Create task
+POST {{baseUrl}}/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Build repository pattern",
+  "description": "Wrap Prisma access in repositories for interviews.",
+  "status": "PENDING"
+}
+
+### My tasks with filter
+GET {{baseUrl}}/tasks?status=PENDING
+Authorization: Bearer {{token}}
